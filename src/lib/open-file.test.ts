@@ -7,8 +7,19 @@ const page = (name: string, cells = BOX) =>
   `<diagram name="${name}"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells}</root></mxGraphModel></diagram>`;
 const drawio = (...pages: string[]) => `<mxfile>${pages.join("")}</mxfile>`;
 
+interface Dropped {
+  type?: string;
+  onSheet?: (pictures: File[]) => Promise<void>;
+}
+/** A drawing with something on it. */
+const newPicture = () =>
+  openDrawing(
+    '{"version":1,"items":[{"id":"a","kind":"pill","x":0,"y":0,"width":9,"height":9}]}',
+  )!.items[0]!;
+
 let lib: {
-  open: (name: string, content: string) => Promise<void>;
+  open: (name: string, content: string, more?: Dropped) => Promise<void>;
+  drawingWith: ReturnType<typeof vi.fn>;
   shelf: typeof import("./shelf");
   toast: ReturnType<typeof vi.fn>;
   ask: ReturnType<typeof vi.fn>;
@@ -18,14 +29,19 @@ beforeEach(async () => {
   const [toast, ask] = [vi.fn(), vi.fn()];
   vi.doMock("./toast", () => ({ toast }));
   vi.doMock("./ask-pages", () => ({ askPages: ask }));
+  const drawingWith = vi.fn();
+  vi.doMock("@scholarkit/diagrams", async (actual) => ({
+    ...(await actual<typeof import("@scholarkit/diagrams")>()),
+    drawingWith,
+  }));
   const { openDropped } = await import("./open-file");
   const shelf = await import("./shelf");
-  const open = (name: string, content: string) => {
-    const file = new File([content], name);
+  const open = (name: string, content: string, { type, onSheet }: Dropped = {}) => {
+    const file = new File([content], name, type ? { type } : {});
     const item = { kind: "file", getAsFile: () => file };
-    return openDropped({ items: [item] } as unknown as DataTransfer);
+    return openDropped({ items: [item] } as unknown as DataTransfer, onSheet);
   };
-  lib = { open, shelf, toast, ask };
+  lib = { open, shelf, toast, ask, drawingWith };
 });
 const opened = () => lib.shelf.currentShelf().diagrams;
 
@@ -79,9 +95,33 @@ describe("opening a file", () => {
     );
   });
 
-  it("without a diagram in it says so", async () => {
-    await lib.open("cat.svg", "<svg/>");
-    expect(lib.toast.mock.lastCall![0].text).toMatch(/only a picture/);
+  it("that is only a picture gives it to the diagram on screen", async () => {
+    const onSheet = vi.fn(async () => {});
+    await lib.open("cat.svg", "<svg/>", { onSheet });
+    await lib.open("cat.jpg", "not looked at here", { onSheet, type: "image/jpeg" });
+    expect(onSheet.mock.calls).toMatchObject([
+      [[{ name: "cat.svg" }]],
+      [[{ name: "cat.jpg" }]],
+    ]);
+    expect(opened()).toEqual([]);
+    expect(lib.toast).not.toHaveBeenCalled();
+  });
+
+  it("that is only a picture starts a diagram when none is on screen", async () => {
+    const drawing = { items: [newPicture()] };
+    lib.drawingWith.mockResolvedValue(drawing);
+    await lib.open("Bees on clover.jpg", "", { type: "image/jpeg" });
+    expect(opened()).toMatchObject([
+      { name: "Bees on clover", place: null, saved: false, empty: false },
+    ]);
+    expect(openDrawing(opened()[0]!.source!)).toEqual(drawing);
+    lib.drawingWith.mockRejectedValue(new Error("unreadable"));
+    await lib.open("bad.png", "\ufffdPNG");
+    expect(lib.toast.mock.lastCall![0].text).toMatch(/“bad.png” couldn’t be read/);
+    expect(opened()).toHaveLength(1);
+  });
+
+  it("without a diagram or a picture in it says so", async () => {
     await lib.open("words.txt", "About mxfile");
     expect(lib.toast.mock.lastCall![0].text).toMatch(/isn’t a diagram/);
     expect(opened()).toEqual([]);

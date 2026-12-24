@@ -40,10 +40,17 @@ It runs in the browser, at
 - **Draw**: 13 shapes, arrows and text. Click a dot beside a shape to add the
   next one with its arrow. Arrows find their way around shapes, and everything
   lines up as you move it.
+- **Templates**: a participant flow (CONSORT 2025), the literature selection of a
+  review (PRISMA 2020), mediation, moderation, a path model, a causal diagram, a
+  concept map and a logic model.
+- **Pictures in a diagram**: photos, graphs and scans, with a crop, labels in three
+  ways, letters and captions.
+- **Formulas**: LaTeX in the text of a shape or an arrow, set by MathJax. Small
+  letters and Greek ones without it.
 - **One file**: a diagram is saved as `name.figure.svg`, a picture in every
   program that opens again in Figure to change it.
-- **Open .drawio files**: with their shapes, arrows, text and colors, and a
-  list of what looks different. Your file stays as it is.
+- **Open .drawio files**: with their shapes, arrows, text, pictures and
+  colors, and a list of what looks different. Your file stays as it is.
 - **Save to your computer**: in Chrome and Edge, **Save** writes to the same
   file each time. Other browsers download it.
 - **Save to a project**: with a Scholarkit account, a diagram goes to a page in
@@ -139,4 +146,5 @@ pnpm build        # the browser app, into dist-web
 [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono),
 [Arimo](https://fonts.google.com/specimen/Arimo) and
 [Noto Sans Math](https://fonts.google.com/noto/specimen/Noto+Sans+Math), all
-under the SIL Open Font License.
+under the SIL Open Font License. Formulas are set by
+[MathJax](https://www.mathjax.org) (Apache License 2.0).

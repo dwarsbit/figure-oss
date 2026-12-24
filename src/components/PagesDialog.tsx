@@ -69,10 +69,13 @@ function PagePicture({ page }: { page: Page }) {
   useEffect(() => {
     let made: string | null = null;
     let gone = false;
-    toSvg(page.drawing).then(
-      (svg) => {
+    const drawn = async () => {
+      const svg = await toSvg(page.drawing);
+      return (dark && (await inDark(svg))) || svg;
+    };
+    drawn().then(
+      (shown) => {
         if (gone) return;
-        const shown = dark ? (inDark(svg) ?? svg) : svg;
         made = URL.createObjectURL(new Blob([shown], { type: "image/svg+xml" }));
         setAddress(made);
       },

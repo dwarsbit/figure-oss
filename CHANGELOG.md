@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- **Templates**: an empty diagram shows eight that many papers have: a participant flow (CONSORT 2025), the literature selection of a review (PRISMA 2020), mediation, moderation, a path model, a causal diagram, a concept map and a logic model.
+- **Formulas**: choose **Formula** in the panel to write one in LaTeX, or type it between dollar signs in the text. The drawing changes while you type, with keys for fractions, roots and Greek letters. Pictures and PDFs keep it sharp. **Superscript**, **Subscript** and **Signs** are there for R², β₁ and Greek letters.
+- **Tooltips**: the name of a button now shows in Figure's own style, sooner than the grey one of your system, and also when you reach the button with **Tab**.
+- **App list**: a line sets the smaller apps, from Rapport on, apart in the list behind Figure's icon.
+- **Pictures in a diagram**: choose **Picture**, paste one or drop it on the sheet to add a photo, a graph or a scan. Double-click it to crop it, also to a circle. **Delete the hidden part** takes what you cropped away out of the file.
+- **Labels on a picture**: choose **Label a spot** and click on what you want to name. Labels show with a line beside the picture, as numbers with a list below it, or on the picture itself. A picture can have a letter in its corner, a caption and a description for people who can’t see it.
+- **Open .drawio files**: the pictures in the file come along, with their crop.
+
 ## 0.1.0 (2026-12-24)
 
 - **Figure** is our app for diagrams, in your browser at figure.scholarkit.app.

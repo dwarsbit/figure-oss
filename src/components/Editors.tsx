@@ -46,6 +46,7 @@ function Editor({
     <div className="editor" data-shown={shown} inert={!shown}>
       <DiagramEditor
         source={source}
+        takesFiles={false}
         onReady={(ready) => {
           setSession(ready);
           onSession(id, ready);

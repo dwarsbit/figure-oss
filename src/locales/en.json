@@ -35,7 +35,7 @@
     "one": "{count} text looks plainer",
     "other": "{count} texts look plainer"
   },
-  "The words are the same, without colors, sizes or small letters": "The words are the same, without colors, sizes or small letters",
+  "The words are the same, without colors or sizes": "The words are the same, without colors or sizes",
   "{count} items lost an effect": {
     "one": "{count} item lost an effect",
     "other": "{count} items lost an effect"
@@ -131,11 +131,11 @@
   "Untitled": "Untitled",
   "Close {name}": "Close {name}",
   "New": "New",
+  "“{name}” couldn’t be read. Save it as PNG or JPEG and try again.": "“{name}” couldn’t be read. Save it as PNG or JPEG and try again.",
   "“{name}” is too large to open.": "“{name}” is too large to open.",
   "“{name}” couldn’t be read. Try again.": "“{name}” couldn’t be read. Try again.",
   "“{name}” was saved with a newer version of Figure. Reload the page to open it.": "“{name}” was saved with a newer version of Figure. Reload the page to open it.",
-  "“{name}” is only a picture, without the drawing in it. Pick a .figure.svg or .drawio file.": "“{name}” is only a picture, without the drawing in it. Pick a .figure.svg or .drawio file.",
-  "“{name}” isn’t a diagram. Pick a .figure.svg or .drawio file.": "“{name}” isn’t a diagram. Pick a .figure.svg or .drawio file.",
+  "“{name}” isn’t a diagram or a picture. Pick a .figure.svg or .drawio file.": "“{name}” isn’t a diagram or a picture. Pick a .figure.svg or .drawio file.",
   "“{name}” couldn’t be read. Open it in the program it came from, save it again and try once more.": "“{name}” couldn’t be read. Open it in the program it came from, save it again and try once more.",
   "{count} pages of “{name}” couldn’t be read.": {
     "one": "{count} page of “{name}” couldn’t be read.",

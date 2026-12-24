@@ -1,4 +1,4 @@
-import { toJson } from "@scholarkit/diagrams";
+import { drawingWith, isPictureFile, toJson } from "@scholarkit/diagrams";
 import type { DrawioFile, Page } from "@scholarkit/diagrams/drawio";
 import { t, tn } from "@scholarkit/i18n";
 import { askPages } from "./ask-pages";
@@ -10,17 +10,41 @@ import { toast } from "./toast";
 /** Far more than any diagram, also with photos in it. */
 const MOST_BYTES = 30_000_000;
 
+/** Most people never open a .drawio file: the reader comes when it is needed. */
+const reader = () => import("@scholarkit/diagrams/drawio");
+
 /** Asks for files and opens each in a tab. */
 export async function openFiles() {
   await openAll(await pickFiles(FILE_TYPES, t("Diagram")));
 }
 
-export async function openDropped(transfer: DataTransfer) {
-  await openAll(await droppedFiles(transfer));
+/** Opens the diagrams in a drop, each in a tab. The other pictures are for the one on screen. */
+export async function openDropped(
+  transfer: DataTransfer,
+  onSheet?: (pictures: File[]) => Promise<void>,
+) {
+  await openAll(await droppedFiles(transfer), onSheet);
 }
 
-async function openAll(files: Picked[]) {
-  for (const picked of files) await open(picked);
+async function openAll(files: Picked[], onSheet = startWith) {
+  const pictures: File[] = [];
+  for (const picked of files) if (await open(picked)) pictures.push(picked.file);
+  if (pictures.length) await onSheet(pictures);
+}
+
+/** Starts a new diagram with each picture. */
+async function startWith(pictures: File[]) {
+  for (const file of pictures)
+    try {
+      const drawing = await drawingWith(file);
+      add({ ...newDiagram(nameOf(file.name)), source: toJson(drawing), empty: false });
+    } catch {
+      toast({
+        text: t("“{name}” couldn’t be read. Save it as PNG or JPEG and try again.", {
+          name: file.name,
+        }),
+      });
+    }
 }
 
 /** The tab a file is already open in. */
@@ -35,45 +59,50 @@ async function tabOf(handle: FileSystemFileHandle): Promise<string | null> {
   return null;
 }
 
-async function open({ file, handle }: Picked) {
+/** Opens a diagram. True for a picture without one. */
+async function open({ file, handle }: Picked): Promise<boolean> {
   const { name } = file;
+  const say = (text: string) => {
+    toast({ text });
+    return false;
+  };
   const already = handle && (await tabOf(handle));
-  if (already) return show(already);
-  if (file.size > MOST_BYTES)
-    return toast({ text: t("“{name}” is too large to open.", { name }) });
+  if (already) {
+    show(already);
+    return false;
+  }
+  // A photo has no diagram in it, however large it is.
+  if (isPictureFile(file) && !/svg|png/.test(file.type)) return true;
+  if (file.size > MOST_BYTES) return say(t("“{name}” is too large to open.", { name }));
   let source: string;
   let drawio: DrawioFile | null = null;
   try {
     const bytes = new Uint8Array(await file.arrayBuffer());
     source = new TextDecoder().decode(bytes);
     if (findIn(source) !== "diagram" && maybeDrawio(source))
-      // Most people never open one: the reader comes when it is needed.
-      drawio = (await import("@scholarkit/diagrams/drawio")).readDrawio(bytes);
+      drawio = (await reader()).readDrawio(bytes);
   } catch {
-    return toast({ text: t("“{name}” couldn’t be read. Try again.", { name }) });
+    return say(t("“{name}” couldn’t be read. Try again.", { name }));
   }
-  if (drawio) return openPages(name, drawio);
+  if (drawio) {
+    await openPages(name, drawio);
+    return false;
+  }
   const found = findIn(source);
   if (found === "newer")
-    return toast({
-      text: t(
+    return say(
+      t(
         "“{name}” was saved with a newer version of Figure. Reload the page to open it.",
         { name },
       ),
-    });
-  if (found === "picture")
-    return toast({
-      text: t(
-        "“{name}” is only a picture, without the drawing in it. Pick a .figure.svg or .drawio file.",
-        { name },
-      ),
-    });
+    );
+  if (found === "picture") return true;
   if (found === "other")
-    return toast({
-      text: t("“{name}” isn’t a diagram. Pick a .figure.svg or .drawio file.", {
+    return say(
+      t("“{name}” isn’t a diagram or a picture. Pick a .figure.svg or .drawio file.", {
         name,
       }),
-    });
+    );
   add({
     ...newDiagram(nameOf(name)),
     source,
@@ -85,6 +114,7 @@ async function open({ file, handle }: Picked) {
     },
     saved: true,
   });
+  return false;
 }
 
 /**
@@ -103,8 +133,9 @@ async function openPages(file: string, { pages, damaged }: DrawioFile) {
   const offered = drawn.length ? drawn : pages.slice(0, 1);
   const chosen = offered.length > 1 ? await askPages(file, offered) : offered;
   const alone = pages.length + damaged === 1;
+  const { withPictures } = await reader();
   for (const page of chosen) {
-    const { drawing, differences } = page;
+    const { drawing, differences } = await withPictures(page);
     add({
       ...newDiagram(alone ? nameOf(file) : nameOfPage(file, page, pages.indexOf(page))),
       source: toJson(drawing),

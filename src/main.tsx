@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { startLanguage, t } from "@scholarkit/i18n";
-import { ContextMenuHost } from "@scholarkit/menu";
+import { ContextMenuHost, TooltipHost } from "@scholarkit/menu";
 import { guardStartUp } from "@scholarkit/updates/web/start-up";
 import { catalogs } from "./lib/languages";
 import { toast } from "./lib/toast";
@@ -40,6 +40,7 @@ async function start() {
     <React.StrictMode>
       <App />
       <ContextMenuHost />
+      <TooltipHost />
       {newVersion && <NewVersionCard watcher={newVersion} />}
     </React.StrictMode>,
   );

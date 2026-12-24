@@ -49,13 +49,17 @@ export const newDiagram = (name: string): Diagram => ({
 export const FILE_TYPES: Record<string, string[]> = {
   "image/svg+xml": [".svg"],
   "application/xml": [".drawio", ".dio", ".xml"],
-  // draw.io saves pictures with the diagram inside.
+  // draw.io saves pictures with the diagram inside. Any other picture starts a new diagram.
   "image/png": [".png"],
+  "image/jpeg": [".jpg", ".jpeg"],
 };
 
 /** "Study design" for `Study design.figure.svg` and `Study design.drawio`. */
 export const nameOf = (file: string): string =>
-  file.replace(/(?:\.(?:figure|drawio|dio))?(?:\.(?:svg|png|xml))?$/i, "");
+  file.replace(
+    /(?:\.(?:figure|drawio|dio))?(?:\.(?:svg|png|jpe?g|webp|gif|xml))?$/i,
+    "",
+  );
 
 /** A name as a file name every system takes. */
 export const fileName = (name: string): string =>

@@ -151,11 +151,25 @@ function File({ file }: { file: ListedWork }) {
     }
     setBusy(false);
   };
+  /** The picture in dark colors, and which picture that is. */
+  const [night, setNight] = useState<{ of: string; svg: string } | null>(null);
+  useEffect(() => {
+    if (!dark || !picture) return;
+    let gone = false;
+    inDark(picture).then(
+      (svg) => gone || (svg && setNight({ of: picture, svg })),
+      // It stays in its light colors.
+      () => {},
+    );
+    return () => {
+      gone = true;
+    };
+  }, [picture, dark]);
   // As an image, so nothing in a drawing from someone else runs or loads.
   const address = useMemo(() => {
-    const shown = picture && ((dark && inDark(picture)) || picture);
+    const shown = dark && night?.of === picture ? night?.svg : picture;
     return shown && `data:image/svg+xml;charset=utf-8,${encodeURIComponent(shown)}`;
-  }, [picture, dark]);
+  }, [picture, dark, night]);
   return (
     <button type="button" onClick={() => void open()}>
       <span className="start-picture">{address && <img src={address} alt="" />}</span>

@@ -12,6 +12,7 @@ const session: EditorSession = {
   drawing: () => EMPTY,
   focus: () => {},
   select: () => {},
+  addPictures: async () => {},
 };
 
 /** A file on the computer, which another program can change. */

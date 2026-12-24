@@ -65,7 +65,7 @@ function wordsFor({ what, count }: Difference): [title: string, about: string] {
     case "text":
       return [
         tn(count, "{count} text looks plainer", "{count} texts look plainer"),
-        t("The words are the same, without colors, sizes or small letters"),
+        t("The words are the same, without colors or sizes"),
       ];
     case "effect":
       return [
