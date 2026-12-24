@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- **Tidy up**: choose **Tidy up** beside **Undo**, or press **Shift+T**. The shapes your arrows connect get even space, top to bottom or left to right, and arrows go around what is in their way. Select a few shapes to tidy up only those. Nothing moves until you ask, and **Undo** puts it back.
+- **Templates**: an empty diagram shows four more: a procedure in lanes, a class diagram, a sequence diagram and a database model.
+- **Tables and lanes**: **More shapes** has a table, and lanes that show who does what. Double-click a cell and type: **Tab** goes on to the next one, and makes a new row at the end. Drag rows, columns and lanes to move them, or their lines to resize them.
+- **UML and databases**: draw classes, lifelines and database tables with their keys. Click **Arrow** twice for a line for each relation, such as **Is a kind of** and **One to many**.
+- **More shapes**: 16 new ones, in groups, such as a cloud, a cube, a speech balloon and a block arrow. **Turn** in the panel turns a shape a quarter.
+- **.drawio files**: tables, lanes, classes and database tables keep their rows and columns, and many more shapes and arrowheads look as they did.
+- **On a phone**: **Show the whole drawing** keeps the top of your diagram clear of the bar. It could end up behind it.
+- **Formulas**: words in a formula can have accents, as in `v_{\text{größe}}`. The drawing showed such a formula as its LaTeX.
+
 ## 0.2.0 (2026-12-24)
 
 - **Templates**: an empty diagram shows eight that many papers have: a participant flow (CONSORT 2025), the literature selection of a review (PRISMA 2020), mediation, moderation, a path model, a causal diagram, a concept map and a logic model.

@@ -37,12 +37,19 @@ It runs in the browser, at
 
 ## Features
 
-- **Draw**: 13 shapes, arrows and text. Click a dot beside a shape to add the
-  next one with its arrow. Arrows find their way around shapes, and everything
-  lines up as you move it.
+- **Draw**: more than 30 shapes, arrows and text. Click a dot beside a shape to
+  add the next one with its arrow. Arrows find their way around shapes, and
+  everything lines up as you move it.
+- **Tables and lanes**: click a cell and type. Rows and columns move, grow and
+  shrink, and the steps in a lane come along with it.
+- **UML and databases**: classes, lifelines, database tables with keys, and the
+  lines that relate them.
+- **Tidy up**: one click lays out what your arrows connect, top to bottom or left
+  to right, with arrows around the shapes in their way.
 - **Templates**: a participant flow (CONSORT 2025), the literature selection of a
   review (PRISMA 2020), mediation, moderation, a path model, a causal diagram, a
-  concept map and a logic model.
+  concept map, a logic model, a procedure in lanes, a class diagram, a sequence
+  diagram and a database model.
 - **Pictures in a diagram**: photos, graphs and scans, with a crop, labels in three
   ways, letters and captions.
 - **Formulas**: LaTeX in the text of a shape or an arrow, set by MathJax. Small
@@ -147,4 +154,6 @@ pnpm build        # the browser app, into dist-web
 [Arimo](https://fonts.google.com/specimen/Arimo) and
 [Noto Sans Math](https://fonts.google.com/noto/specimen/Noto+Sans+Math), all
 under the SIL Open Font License. Formulas are set by
-[MathJax](https://www.mathjax.org) (Apache License 2.0).
+[MathJax](https://www.mathjax.org) (Apache License 2.0), with letters from its
+version of
+[New Computer Modern](https://www.npmjs.com/package/@mathjax/mathjax-newcm-font).

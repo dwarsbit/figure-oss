@@ -2,7 +2,7 @@
 import { EMPTY, openDrawing, toJson } from "@scholarkit/diagrams";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const BOX = `<mxCell id="a" value="One" style="shape=cloud;" vertex="1" parent="1"><mxGeometry width="90" height="50" as="geometry"/></mxCell>`;
+const BOX = `<mxCell id="a" value="One" style="shape=tape;" vertex="1" parent="1"><mxGeometry width="90" height="50" as="geometry"/></mxCell>`;
 const page = (name: string, cells = BOX) =>
   `<diagram name="${name}"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells}</root></mxGraphModel></diagram>`;
 const drawio = (...pages: string[]) => `<mxfile>${pages.join("")}</mxfile>`;
