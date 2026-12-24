@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-24)
 
 - **Templates**: an empty diagram shows eight that many papers have: a participant flow (CONSORT 2025), the literature selection of a review (PRISMA 2020), mediation, moderation, a path model, a causal diagram, a concept map and a logic model.
 - **Formulas**: choose **Formula** in the panel to write one in LaTeX, or type it between dollar signs in the text. The drawing changes while you type, with keys for fractions, roots and Greek letters. Pictures and PDFs keep it sharp. **Superscript**, **Subscript** and **Signs** are there for R², β₁ and Greek letters.
