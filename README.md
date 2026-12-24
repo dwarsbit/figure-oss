@@ -55,7 +55,7 @@ It runs in the browser, at
 
 ## The Scholarkit apps
 
-Figure is one of eight open-source apps for students and academics.
+Figure is one of nine open-source apps for students and academics.
 
 | App                                         | What it's for                                                   | Source code                                              |
 | ------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------- |
@@ -67,6 +67,7 @@ Figure is one of eight open-source apps for students and academics.
 | [Rapport](https://scholarkit.app/rapport)   | Turn an interview recording into a checked transcript           | [rapport-oss](https://github.com/dwarsbit/rapport-oss)   |
 | [Automata](https://scholarkit.app/automata) | Build and test automata, parse with grammars and draw L-systems | [automata-oss](https://github.com/dwarsbit/automata-oss) |
 | [Figure](https://scholarkit.app/figure)     | Draw diagrams for your paper, slides and notes                  | [figure-oss](https://github.com/dwarsbit/figure-oss)     |
+| [Logic](https://scholarkit.app/logic)       | Make truth tables and write proofs that are checked as you go   | [logic-oss](https://github.com/dwarsbit/logic-oss)       |
 
 ## Develop
 
