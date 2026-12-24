@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-24)
 
 - **Figure** is our app for diagrams, in your browser at figure.scholarkit.app.
 - **Draw**: 13 shapes, arrows and text for a study design, a model or a flow chart. Select a shape and click a dot beside it to add the next one with its arrow. Arrows find their way around shapes, and everything lines up as you move it.
