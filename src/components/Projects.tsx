@@ -1,9 +1,5 @@
-import { AccountMenu, AppIcon } from "@scholarkit/account-menu";
-import {
-  accountPage,
-  projectPage,
-  signInPage,
-} from "@scholarkit/account-menu/addresses";
+import { AppIcon } from "@scholarkit/account-menu";
+import { projectPage } from "@scholarkit/account-menu/addresses";
 import { inDark, useDark, type EditorSession } from "@scholarkit/diagrams";
 import { messageOf } from "@scholarkit/editor/components/Dialog";
 import type { Account } from "@scholarkit/editor/lib/account";
@@ -12,7 +8,6 @@ import {
   addressOf,
   APP_NAMES,
   SaveWork,
-  type AccountState,
   type ListedWork,
 } from "@scholarkit/project-files";
 import { useEffect, useMemo, useState } from "react";
@@ -84,31 +79,6 @@ export function SavedIn({ place, saved }: { place: ProjectPlace; saved: boolean 
           : t("Changes not in {project} yet", { project: name })}
       </span>
     </a>
-  );
-}
-
-/** The account at the end of the header, or a way to sign in. */
-export function Avatar({ account, signOut }: AccountState) {
-  if (account === undefined) return null;
-  const go = (path: string) => window.location.assign(accountPage(path));
-  return account ? (
-    <AccountMenu
-      account={{ ...account, photo: account.image }}
-      plan={account.plan}
-      loadUsage={() => server.usage()}
-      onManage={() => go("/account")}
-      onUpgrade={go}
-      external={false}
-      onSignOut={signOut}
-    />
-  ) : (
-    <button
-      type="button"
-      className="button is-quiet bar-sign-in"
-      onClick={() => window.location.assign(signInPage(window.location.href))}
-    >
-      {t("Sign in")}
-    </button>
   );
 }
 

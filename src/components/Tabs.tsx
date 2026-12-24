@@ -1,11 +1,10 @@
 import { t } from "@scholarkit/i18n";
 import { openContextMenu } from "@scholarkit/menu";
-import { Plus, X } from "lucide-react";
+import { Plus, X, Workflow } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Diagram } from "@/lib/diagram";
 import { add, close, show } from "@/lib/shelf";
 import { toast } from "@/lib/toast";
-import { DiagramIcon } from "./Logo";
 
 export function Tabs({
   diagrams,
@@ -62,7 +61,7 @@ export function Tabs({
             aria-current={diagram.id === open ? "page" : undefined}
             onClick={() => show(diagram.id)}
           >
-            <DiagramIcon />
+            <Workflow aria-hidden />
             <span>{diagram.name || t("Untitled")}</span>
           </button>
           <button

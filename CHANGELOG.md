@@ -9,4 +9,6 @@
 - **Save to your computer**: one file that is a picture everywhere and opens in Figure again. In Chrome and Edge, **Save** writes to the same file each time.
 - **Save to a project**: put a diagram on a page in Cursive, with the figures of your paper in Polemic, or in a binder. In Polemic a PDF comes with it, and Figure gives you the LaTeX code.
 - **Open…**: diagrams you saved, on your computer or in a project.
+- **Open .drawio files**, and SVG and PNG pictures with the diagram inside. A file with several pages asks which ones to open, and a note lists what looks different in Figure and where.
 - **Download as** PNG, SVG or PDF. The PDF stays sharp at every size.
+- **App list**: Figure's icon at the top left opens a list of the Scholarkit home and all our apps, so you can go from one to another.

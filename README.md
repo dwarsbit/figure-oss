@@ -42,6 +42,8 @@ It runs in the browser, at
   lines up as you move it.
 - **One file**: a diagram is saved as `name.figure.svg`, a picture in every
   program that opens again in Figure to change it.
+- **Open .drawio files**: with their shapes, arrows, text and colors, and a
+  list of what looks different. Your file stays as it is.
 - **Save to your computer**: in Chrome and Edge, **Save** writes to the same
   file each time. Other browsers download it.
 - **Save to a project**: with a Scholarkit account, a diagram goes to a page in

@@ -8,10 +8,12 @@ import { OpenWork, useAccount } from "@scholarkit/project-files";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Editors } from "./components/Editors";
 import { Header } from "./components/Header";
+import { PagesDialog } from "./components/PagesDialog";
 import { Saving } from "./components/Projects";
 import { StartView } from "./components/StartView";
 import { Tabs } from "./components/Tabs";
 import { Toaster } from "./components/Toaster";
+import { usePagesQuestion } from "./lib/ask-pages";
 import type { ComputerPlace } from "./lib/diagram";
 import { isSave } from "./lib/keys";
 import { openDropped } from "./lib/open-file";
@@ -65,6 +67,7 @@ export function App() {
   const [going, setGoing] = useState(goingOn);
   const [opening, setOpening] = useState(false);
   const { account, signOut } = useAccount(server);
+  const pages = usePagesQuestion();
   const [question, setQuestion] = useState<Question | null>(null);
   const onSession = useCallback(
     (id: string, session: EditorSession | null) =>
@@ -181,6 +184,7 @@ export function App() {
           onClose={() => setOpening(false)}
         />
       )}
+      {pages && <PagesDialog key={pages.file} question={pages} />}
       {question && (
         <ConfirmDialog
           title={t("Replace “{file}”?", { file: question.place.file })}

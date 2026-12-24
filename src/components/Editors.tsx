@@ -2,6 +2,7 @@ import { DiagramEditor, type EditorSession } from "@scholarkit/diagrams";
 import { useEffect, useState } from "react";
 import type { Diagram } from "@/lib/diagram";
 import { change, type Shelf } from "@/lib/shelf";
+import { Differences } from "./Differences";
 
 /** An editor takes a while to open and a lot of memory: the last few stay, with their undo. */
 const MOST = 4;
@@ -35,21 +36,33 @@ export function Editors({ shelf, onSession }: EditorsProps) {
 }
 
 function Editor({
-  diagram: { id, source },
+  diagram: { id, source, differences },
   shown,
   onSession,
 }: Omit<EditorsProps, "shelf"> & { diagram: Diagram; shown: boolean }) {
+  const [session, setSession] = useState<EditorSession | null>(null);
   useEffect(() => () => onSession(id, null), [id, onSession]);
   return (
     <div className="editor" data-shown={shown} inert={!shown}>
       <DiagramEditor
         source={source}
-        onReady={(session) => {
-          onSession(id, session);
-          if (shown) session.focus();
+        onReady={(ready) => {
+          setSession(ready);
+          onSession(id, ready);
+          if (shown) ready.focus();
         }}
         onChange={(empty, json) => change(id, { source: json, empty, saved: false })}
       />
+      {session && differences && (
+        <Differences
+          differences={differences}
+          session={session}
+          onClose={() => {
+            change(id, { differences: undefined });
+            session.focus();
+          }}
+        />
+      )}
     </div>
   );
 }

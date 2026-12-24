@@ -2,6 +2,78 @@
   "Replace “{file}”?": "Replace “{file}”?",
   "Another program changed this file after you opened it. Saving replaces those changes with your diagram.": "Another program changed this file after you opened it. Saving replaces those changes with your diagram.",
   "Replace": "Replace",
+  "{count} pictures are left out": {
+    "one": "{count} picture is left out",
+    "other": "{count} pictures are left out"
+  },
+  "Dashed boxes keep their places": {
+    "one": "A dashed box keeps its place",
+    "other": "Dashed boxes keep their places"
+  },
+  "{count} shapes became rectangles": {
+    "one": "{count} shape became a rectangle",
+    "other": "{count} shapes became rectangles"
+  },
+  "Figure doesn’t have these shapes": {
+    "one": "Figure doesn’t have this shape",
+    "other": "Figure doesn’t have these shapes"
+  },
+  "{count} items stand upright": {
+    "one": "{count} item stands upright",
+    "other": "{count} items stand upright"
+  },
+  "They were turned or mirrored": {
+    "one": "It was turned or mirrored",
+    "other": "They were turned or mirrored"
+  },
+  "{count} arrows have other arrowheads": {
+    "one": "{count} arrow has another arrowhead",
+    "other": "{count} arrows have other arrowheads"
+  },
+  "The closest one Figure has": "The closest one Figure has",
+  "{count} texts look plainer": {
+    "one": "{count} text looks plainer",
+    "other": "{count} texts look plainer"
+  },
+  "The words are the same, without colors, sizes or small letters": "The words are the same, without colors, sizes or small letters",
+  "{count} items lost an effect": {
+    "one": "{count} item lost an effect",
+    "other": "{count} items lost an effect"
+  },
+  "Such as a shadow, a gradient or a see-through color": "Such as a shadow, a gradient or a see-through color",
+  "{count} labels are texts beside their arrows": {
+    "one": "{count} label is a text beside its arrow",
+    "other": "{count} labels are texts beside their arrows"
+  },
+  "They stay where they are when you move the arrow": {
+    "one": "It stays where it is when you move the arrow",
+    "other": "They stay where they are when you move the arrow"
+  },
+  "{count} links are left out": {
+    "one": "{count} link is left out",
+    "other": "{count} links are left out"
+  },
+  "What they were on is still there": {
+    "one": "What it was on is still there",
+    "other": "What they were on is still there"
+  },
+  "{count} hidden items are left out": {
+    "one": "{count} hidden item is left out",
+    "other": "{count} hidden items are left out"
+  },
+  "To bring it along, show it in your file first": "To bring it along, show it in your file first",
+  "{count} arrows are left out": {
+    "one": "{count} arrow is left out",
+    "other": "{count} arrows are left out"
+  },
+  "It has no place to start or end": "It has no place to start or end",
+  "{count} things are different here": {
+    "one": "{count} thing is different here",
+    "other": "{count} things are different here"
+  },
+  "Close": "Close",
+  "Show": "Show",
+  "Select one to see where. The file you opened stays as it is: <0>Save</0> makes a new one.": "Select one to see where. The file you opened stays as it is: <0>Save</0> makes a new one.",
   "Theme": "Theme",
   "Light": "Light",
   "Dark": "Dark",
@@ -26,11 +98,20 @@
   "Save": "Save",
   "More ways to save": "More ways to save",
   "More": "More",
+  "Open pages from “{file}”": "Open pages from “{file}”",
+  "Each page opens in a tab of its own.": "Each page opens in a tab of its own.",
+  "Page {number}": "Page {number}",
+  "{chosen} of {count} pages": "{chosen} of {count} pages",
+  "Cancel": "Cancel",
+  "Open {count} pages": {
+    "one": "Open {count} page",
+    "other": "Open {count} pages"
+  },
+  "Open": "Open",
   "Saved in {project}": "Saved in {project}",
   "Open {app}": "Open {app}",
   "Open {project} in {app}": "Open {project} in {app}",
   "Changes not in {project} yet": "Changes not in {project} yet",
-  "Sign in": "Sign in",
   "In your projects": "In your projects",
   "Diagrams for your paper, slides and notes": "Diagrams for your paper, slides and notes",
   "New diagram": "New diagram",
@@ -39,7 +120,7 @@
   "Empty diagram": "Empty diagram",
   "Start with a blank sheet": "Start with a blank sheet",
   "Open from your computer": "Open from your computer",
-  "A .figure.svg file": "A .figure.svg file",
+  "A .figure.svg or .drawio file": "A .figure.svg or .drawio file",
   "Open from a project": "Open from a project",
   "Saving puts it back where it was": "Saving puts it back where it was",
   "Closed “{name}”": "Closed “{name}”",
@@ -47,15 +128,20 @@
   "Open diagrams": "Open diagrams",
   "Duplicate": "Duplicate",
   "{name}, copy": "{name}, copy",
-  "Close": "Close",
   "Untitled": "Untitled",
   "Close {name}": "Close {name}",
   "New": "New",
   "“{name}” is too large to open.": "“{name}” is too large to open.",
   "“{name}” couldn’t be read. Try again.": "“{name}” couldn’t be read. Try again.",
   "“{name}” was saved with a newer version of Figure. Reload the page to open it.": "“{name}” was saved with a newer version of Figure. Reload the page to open it.",
-  "“{name}” is only a picture, without the drawing in it. Pick the .figure.svg file.": "“{name}” is only a picture, without the drawing in it. Pick the .figure.svg file.",
-  "“{name}” isn’t a diagram. Pick a .figure.svg file.": "“{name}” isn’t a diagram. Pick a .figure.svg file.",
+  "“{name}” is only a picture, without the drawing in it. Pick a .figure.svg or .drawio file.": "“{name}” is only a picture, without the drawing in it. Pick a .figure.svg or .drawio file.",
+  "“{name}” isn’t a diagram. Pick a .figure.svg or .drawio file.": "“{name}” isn’t a diagram. Pick a .figure.svg or .drawio file.",
+  "“{name}” couldn’t be read. Open it in the program it came from, save it again and try once more.": "“{name}” couldn’t be read. Open it in the program it came from, save it again and try once more.",
+  "{count} pages of “{name}” couldn’t be read.": {
+    "one": "{count} page of “{name}” couldn’t be read.",
+    "other": "{count} pages of “{name}” couldn’t be read."
+  },
+  "{file}, page {number}": "{file}, page {number}",
   "“{name}” is only a picture now, without the drawing in it.": "“{name}” is only a picture now, without the drawing in it.",
   "This was open already, with changes that aren’t saved yet.": "This was open already, with changes that aren’t saved yet.",
   "You can read this project. Save your changes to one of your own.": "You can read this project. Save your changes to one of your own.",

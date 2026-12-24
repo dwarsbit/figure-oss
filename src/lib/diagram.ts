@@ -1,4 +1,5 @@
 import { NewerFormat, openDrawing } from "@scholarkit/diagrams";
+import type { Difference } from "@scholarkit/diagrams/drawio";
 import type { Place as InProject } from "@scholarkit/project-files";
 
 /** A file on the computer. */
@@ -31,6 +32,8 @@ export interface Diagram {
   place: Place | null;
   /** The place has everything that is drawn. */
   saved: boolean;
+  /** What looks different than in the .drawio file it came from, until the reader closes the list. */
+  differences?: readonly Difference[];
 }
 
 export const newDiagram = (name: string): Diagram => ({
@@ -42,12 +45,17 @@ export const newDiagram = (name: string): Diagram => ({
   saved: false,
 });
 
-/** What the browser's window offers. Any name may hold a diagram: `findIn` looks inside. */
-export const FILE_ENDINGS = [".svg"];
+/** What the browser's window offers, by kind. Any name may hold a diagram: we look inside. */
+export const FILE_TYPES: Record<string, string[]> = {
+  "image/svg+xml": [".svg"],
+  "application/xml": [".drawio", ".dio", ".xml"],
+  // draw.io saves pictures with the diagram inside.
+  "image/png": [".png"],
+};
 
-/** "Study design" for `Study design.figure.svg`. */
+/** "Study design" for `Study design.figure.svg` and `Study design.drawio`. */
 export const nameOf = (file: string): string =>
-  file.replace(/(?:\.figure)?\.svg$/i, "");
+  file.replace(/(?:\.(?:figure|drawio|dio))?(?:\.(?:svg|png|xml))?$/i, "");
 
 /** A name as a file name every system takes. */
 export const fileName = (name: string): string =>
@@ -70,5 +78,8 @@ export function findIn(text: string): Found {
     if (error instanceof NewerFormat) return "newer";
     throw error;
   }
-  return /<svg\b/i.test(text.slice(0, 4096)) ? "picture" : "other";
+  return /^\ufffdPNG|<svg\b/i.test(text.slice(0, 4096)) ? "picture" : "other";
 }
+
+/** Whether it is worth loading the reader of .drawio files for a file, which may be a picture. */
+export const maybeDrawio = (text: string): boolean => /mxfile|mxGraphModel/.test(text);

@@ -12,6 +12,7 @@ const session = (file = async () => PICTURE): EditorSession => ({
   drawing: () => EMPTY,
   file,
   focus: () => {},
+  select: () => {},
 });
 const project = { id: "p", name: "Essay", app: "polemic" as const };
 const answer: SaveAnswer = {

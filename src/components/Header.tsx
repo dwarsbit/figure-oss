@@ -1,6 +1,7 @@
+import { AppSwitcher } from "@scholarkit/account-menu";
 import { t } from "@scholarkit/i18n";
 import { showMenu, type MenuItem } from "@scholarkit/menu";
-import type { AccountState } from "@scholarkit/project-files";
+import { Avatar, type AccountState } from "@scholarkit/project-files";
 import { useTheme } from "@scholarkit/settings";
 import { ChevronDown, Ellipsis, FolderOpen } from "lucide-react";
 import type { MouseEvent } from "react";
@@ -8,10 +9,11 @@ import type { Diagram } from "@/lib/diagram";
 import { MOD } from "@/lib/keys";
 import { openFiles } from "@/lib/open-file";
 import type { PictureKind } from "@/lib/save";
+import { server } from "@/lib/projects";
 import { change } from "@/lib/shelf";
 import { theme } from "@/lib/theme";
 import { Logo } from "./Logo";
-import { Avatar, SavedIn } from "./Projects";
+import { SavedIn } from "./Projects";
 
 /** The same in every language. */
 const NAME = "Figure";
@@ -129,7 +131,9 @@ export function Header({
 
   return (
     <header className="bar">
-      <Logo />
+      <AppSwitcher app="figure" place="header">
+        <Logo />
+      </AppSwitcher>
       <span className="bar-name">{NAME}</span>
       {diagram && (
         <>
@@ -207,7 +211,7 @@ export function Header({
       >
         <Ellipsis aria-hidden />
       </button>
-      <Avatar account={account} signOut={signOut} />
+      <Avatar server={server} account={account} signOut={signOut} />
     </header>
   );
 }

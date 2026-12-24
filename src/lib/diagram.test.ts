@@ -4,7 +4,15 @@ import { fileName, findIn, nameOf } from "./diagram";
 
 describe("a diagram's file", () => {
   it("gives the diagram its name, and the other way around", () => {
-    for (const file of ["a b.figure.svg", "a b.svg", "a b.Figure.SVG"])
+    for (const file of [
+      "a b.figure.svg",
+      "a b.svg",
+      "a b.Figure.SVG",
+      "a b.drawio",
+      "a b.drawio.png",
+      "a b.drawio.svg",
+      "a b.xml",
+    ])
       expect(nameOf(file)).toBe("a b");
     expect(nameOf("v1.2.figure.svg")).toBe("v1.2");
     expect(fileName(' Theory: "A/B"  test ')).toBe("Theory A B test");
@@ -20,6 +28,8 @@ describe("a diagram's file", () => {
     expect(findIn(`<svg data-figure='{"version":99,"items":[]}'/>`)).toBe("newer");
     expect(findIn('<svg width="1"/>')).toBe("picture");
     expect(findIn("<svg data-figure='broken'/>")).toBe("picture");
+    const png = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10]);
+    expect(findIn(new TextDecoder().decode(png))).toBe("picture");
     expect(findIn("<html>svg</html>")).toBe("other");
   });
 });

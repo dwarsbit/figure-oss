@@ -303,6 +303,181 @@
   visibility: hidden;
 }
 
+/* ---------- What looks different than in a .drawio file ---------- */
+.differences {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  width: 326px;
+  max-height: calc(100% - 36px);
+  flex-direction: column;
+  padding: 14px 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
+  font-size: 13px;
+}
+/* The panel is there when something is selected. */
+.editor:has(.sk-figure-panel) .differences {
+  right: 282px;
+}
+.differences.is-closed {
+  width: auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  font-weight: 500;
+}
+.differences.is-closed .button {
+  height: 28px;
+}
+.differences h2 {
+  padding-right: 28px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.differences p {
+  margin: 3px 0 8px;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+}
+.differences p b {
+  font-weight: 600;
+}
+.differences ul {
+  margin: 0 -6px;
+  overflow-y: auto;
+}
+.differences li > * {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  text-align: left;
+}
+.differences li > button:hover {
+  background: var(--muted);
+}
+.differences li > button[aria-pressed="true"] {
+  background: var(--tint-soft);
+}
+.differences li svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+}
+.differences li b {
+  display: block;
+  font-weight: 500;
+}
+.differences li small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.differences-close {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+}
+.differences h2 + .differences-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+}
+.differences-close:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.differences-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- The pages of a .drawio file ---------- */
+.pages-dialog {
+  width: min(660px, calc(100vw - 32px));
+  max-width: none;
+}
+.pages-dialog p {
+  margin: 4px 0 14px;
+  color: var(--muted-foreground);
+}
+.pages {
+  display: grid;
+  max-height: min(440px, 60dvh);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: -2px;
+  padding: 2px;
+  overflow-y: auto;
+}
+.pages label {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pages label[data-chosen] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.pages label:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.page-picture {
+  display: grid;
+  height: 136px;
+  place-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--sidebar);
+}
+.page-picture img {
+  max-width: 100%;
+  max-height: 111px;
+}
+.page-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  font-weight: 500;
+}
+.page-name input {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--primary-fill);
+}
+.page-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pages-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pages-foot span {
+  margin-right: auto;
+  color: var(--muted-foreground);
+}
+
 /* ---------- New ---------- */
 .start {
   flex: 1;
@@ -457,5 +632,17 @@
   }
   .tab .tab-close {
     opacity: 0.7;
+  }
+  .editor .differences,
+  .editor:has(.sk-figure-panel) .differences {
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+  }
+}
+/* As in diagrams.css: the panel is at the bottom, and leaves no room for more. */
+@media (max-width: 720px) {
+  .editor:has(.sk-figure-panel) .differences {
+    display: none;
   }
 }

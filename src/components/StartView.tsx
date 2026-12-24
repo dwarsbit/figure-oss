@@ -1,9 +1,8 @@
 import { t } from "@scholarkit/i18n";
-import { FolderOpen, Laptop } from "lucide-react";
+import { FolderOpen, Laptop, Workflow } from "lucide-react";
 import { newDiagram } from "@/lib/diagram";
 import { openFiles } from "@/lib/open-file";
 import { add } from "@/lib/shelf";
-import { DiagramIcon } from "./Logo";
 import { InProjects } from "./Projects";
 
 /** The page to start something new, and the first thing a new reader sees. */
@@ -31,7 +30,7 @@ export function StartView({
         )}
         <div className="start-ways">
           <button type="button" onClick={() => add(newDiagram(t("Diagram")))}>
-            <DiagramIcon />
+            <Workflow aria-hidden />
             <span>
               <b>{t("Empty diagram")}</b>
               <small>{t("Start with a blank sheet")}</small>
@@ -41,7 +40,7 @@ export function StartView({
             <Laptop aria-hidden />
             <span>
               <b>{t("Open from your computer")}</b>
-              <small>{t("A .figure.svg file")}</small>
+              <small>{t("A .figure.svg or .drawio file")}</small>
             </span>
           </button>
           {signedIn && (

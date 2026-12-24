@@ -36,12 +36,15 @@ const isCancelled = (error: unknown) =>
   error instanceof DOMException && error.name === "AbortError";
 
 /** Asks for files to open; none when the person changes their mind. */
-export async function pickFiles(endings: string[], about: string): Promise<Picked[]> {
+export async function pickFiles(
+  accept: Record<string, string[]>,
+  about: string,
+): Promise<Picked[]> {
   if (window.showOpenFilePicker) {
     try {
       const handles = await window.showOpenFilePicker({
         multiple: true,
-        types: [{ description: about, accept: { "image/svg+xml": endings } }],
+        types: [{ description: about, accept }],
       });
       return await Promise.all(
         handles.map(async (handle) => ({ file: await handle.getFile(), handle })),
@@ -55,7 +58,7 @@ export async function pickFiles(endings: string[], about: string): Promise<Picke
     const input = document.createElement("input");
     input.type = "file";
     input.multiple = true;
-    input.accept = endings.join(",");
+    input.accept = Object.values(accept).flat().join(",");
     input.addEventListener("change", () =>
       resolve([...(input.files ?? [])].map((file) => ({ file }))),
     );

@@ -11,22 +11,3 @@ export function Logo() {
     </svg>
   );
 }
-
-/** The same drawing as an icon in a line of text. */
-export function DiagramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <rect x="3" y="3" width="8" height="7" rx="1.5" />
-      <circle cx="17.5" cy="17.5" r="3.5" />
-      <path d="M7 10v4.5a3 3 0 0 0 3 3h4" />
-    </svg>
-  );
-}
