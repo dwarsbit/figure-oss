@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-27)
 
 - **Tidy up**: choose **Tidy up** beside **Undo**, or press **Shift+T**. The shapes your arrows connect get even space, top to bottom or left to right, and arrows go around what is in their way. Select a few shapes to tidy up only those. Nothing moves until you ask, and **Undo** puts it back.
 - **Templates**: an empty diagram shows four more: a procedure in lanes, a class diagram, a sequence diagram and a database model.
