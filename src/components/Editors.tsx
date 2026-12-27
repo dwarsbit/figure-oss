@@ -1,5 +1,7 @@
 import { DiagramEditor, type EditorSession } from "@scholarkit/diagrams";
+import type { AccountState } from "@scholarkit/project-files";
 import { useEffect, useState } from "react";
+import { useAssistant } from "@/lib/assistant";
 import type { Diagram } from "@/lib/diagram";
 import { change, type Shelf } from "@/lib/shelf";
 import { Differences } from "./Differences";
@@ -9,12 +11,13 @@ const MOST = 4;
 
 interface EditorsProps {
   shelf: Shelf;
+  account: AccountState["account"];
   /** An editor opened, or closed (null). Without one, a diagram can't be saved. */
   onSession: (id: string, session: EditorSession | null) => void;
 }
 
 /** The editors of the open tabs, one on screen. */
-export function Editors({ shelf, onSession }: EditorsProps) {
+export function Editors({ shelf, account, onSession }: EditorsProps) {
   const { diagrams, open, editions } = shelf;
   const [recent, setRecent] = useState<readonly string[]>([]);
   if (open !== null && recent[0] !== open)
@@ -27,6 +30,7 @@ export function Editors({ shelf, onSession }: EditorsProps) {
         <Editor
           key={`${diagram.id} ${editions[diagram.id] ?? 0}`}
           diagram={diagram}
+          account={account}
           shown={diagram.id === open}
           onSession={onSession}
         />
@@ -37,9 +41,11 @@ export function Editors({ shelf, onSession }: EditorsProps) {
 
 function Editor({
   diagram: { id, source, differences },
+  account,
   shown,
   onSession,
 }: Omit<EditorsProps, "shelf"> & { diagram: Diagram; shown: boolean }) {
+  const assistant = useAssistant(id, account);
   const [session, setSession] = useState<EditorSession | null>(null);
   useEffect(() => () => onSession(id, null), [id, onSession]);
   return (
@@ -47,6 +53,7 @@ function Editor({
       <DiagramEditor
         source={source}
         takesFiles={false}
+        assistant={assistant}
         onReady={(ready) => {
           setSession(ready);
           onSession(id, ready);

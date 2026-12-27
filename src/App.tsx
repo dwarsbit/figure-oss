@@ -1,4 +1,5 @@
-import { signInPage } from "@scholarkit/account-menu/addresses";
+import { UpgradeProvider } from "@scholarkit/account-menu";
+import { accountPage, signInPage } from "@scholarkit/account-menu/addresses";
 import type { EditorSession } from "@scholarkit/diagrams";
 import { ConfirmDialog } from "@scholarkit/editor/components/ConfirmDialog";
 import { messageOf } from "@scholarkit/editor/components/Dialog";
@@ -170,7 +171,12 @@ export function App() {
           onOpenFromProject={() => setOpening(true)}
         />
       )}
-      <Editors shelf={shelf} onSession={onSession} />
+      <UpgradeProvider
+        onUpgrade={account ? (path) => window.location.assign(accountPage(path)) : null}
+        plan={account?.plan}
+      >
+        <Editors shelf={shelf} account={account} onSession={onSession} />
+      </UpgradeProvider>
       {going && target && editor && (
         <Saving
           diagram={target}

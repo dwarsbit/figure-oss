@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@scholarkit/account-menu": "workspace:*",
+    "@scholarkit/assistant": "workspace:*",
     "@scholarkit/diagrams": "workspace:*",
     "@scholarkit/editor": "workspace:*",
     "@scholarkit/i18n": "workspace:*",

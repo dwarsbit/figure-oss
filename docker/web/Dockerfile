@@ -18,6 +18,7 @@ COPY packages/eslint-config/package.json packages/eslint-config/
 COPY packages/editor/package.json packages/editor/
 COPY packages/argdown/package.json packages/argdown/
 COPY packages/diagrams/package.json packages/diagrams/
+COPY packages/assistant/package.json packages/assistant/
 COPY packages/passages/package.json packages/passages/
 COPY packages/i18n/package.json packages/i18n/
 COPY packages/words/package.json packages/words/
@@ -35,6 +36,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts --filter @scholarkit/figure.
 COPY packages/editor packages/editor
 COPY packages/argdown packages/argdown
 COPY packages/diagrams packages/diagrams
+COPY packages/assistant packages/assistant
 COPY packages/passages packages/passages
 COPY packages/i18n packages/i18n
 COPY packages/words packages/words

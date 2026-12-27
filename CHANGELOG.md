@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+- **Draw from text**: paste your method in the bar at the bottom, and the assistant makes a first diagram of it. Its answer marks every number that isn't in your text. Then ask for changes, such as "Add a follow-up after six months". One **Undo** takes back what it drew. It comes with Plus and Pro.
+- **Save to a project**: the message with the code for your text uses the whole width of its window. It left a third of it empty.
+- **New icon**: Figure's icon now has a white page, like the icons of our other apps.
+- **Firefox**: **Ctrl+C**, **Ctrl+X** and **Ctrl+V** copy, cut and paste the shapes you selected. They did nothing.
+
 ## 0.3.0 (2026-12-27)
 
 - **Tidy up**: choose **Tidy up** beside **Undo**, or press **Shift+T**. The shapes your arrows connect get even space, top to bottom or left to right, and arrows go around what is in their way. Select a few shapes to tidy up only those. Nothing moves until you ask, and **Undo** puts it back.

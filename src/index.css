@@ -4,6 +4,7 @@
 @import "@scholarkit/menu/menu.css";
 @import "@scholarkit/diagrams/diagrams.css";
 @import "@scholarkit/account-menu/account-menu.css";
+@import "@scholarkit/assistant/assistant.css";
 @import "@scholarkit/project-files/project-files.css";
 /* The classes of the editor package's dialogs. */
 @source "../node_modules/@scholarkit/editor/src/components/Dialog.tsx";
@@ -122,10 +123,13 @@
 .logo-tile {
   fill: #b64466;
 }
+.logo-page {
+  fill: #fafafa;
+}
 .logo g {
   fill: none;
-  stroke: #fafafa;
-  stroke-width: 2.3;
+  stroke: #b64466;
+  stroke-width: 39;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

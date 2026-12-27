@@ -1,12 +1,20 @@
-/** The app's mark: a box linked to a circle. */
+/** The app's mark: a box linked to a circle, on a page. */
 export function Logo() {
   return (
-    <svg className="logo" viewBox="0 0 32 32" aria-hidden>
-      <rect className="logo-tile" width="32" height="32" rx="7.2" />
+    <svg className="logo" viewBox="100 100 824 824" aria-hidden>
+      <rect className="logo-tile" x="100" y="100" width="824" height="824" rx="185.4" />
+      <rect
+        className="logo-page"
+        x="256.56"
+        y="256.56"
+        width="510.88"
+        height="510.88"
+        rx="85.828"
+      />
       <g>
-        <rect x="6.5" y="7" width="10" height="8" rx="1.8" />
-        <circle cx="21.5" cy="21.5" r="4.2" />
-        <path d="M11.5 15v3.5a3 3 0 0 0 3 3h2.5" />
+        <rect x="365" y="366" width="164" height="134" rx="27" />
+        <circle cx="596" cy="594" r="68" />
+        <path d="M447 500V550A44 44 0 0 0 491 594H528" />
       </g>
     </svg>
   );

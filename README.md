@@ -54,6 +54,9 @@ It runs in the browser, at
   ways, letters and captions.
 - **Formulas**: LaTeX in the text of a shape or an arrow, set by MathJax. Small
   letters and Greek ones without it.
+- **Draw from text**: paste a method and the assistant makes a first diagram of
+  it, marks the numbers that aren't in the text, and changes the drawing when
+  you ask. It needs a Scholarkit account on Plus or Pro.
 - **One file**: a diagram is saved as `name.figure.svg`, a picture in every
   program that opens again in Figure to change it.
 - **Open .drawio files**: with their shapes, arrows, text, pictures and
@@ -133,6 +136,7 @@ pnpm build        # the browser app, into dist-web
 - `src/lib/shelf.ts` and `src/lib/storage.ts`: the open diagrams, and how the
   browser keeps them
 - `src/lib/computer.ts` and `src/lib/save.ts`: files on the computer
+- `src/lib/assistant.ts`: the assistant, for drawing from text
 - `src/lib/projects.ts` and `src/components/Projects.tsx`: diagrams in the
   projects of an account, with the dialogs of `packages/project-files`
   ([README](packages/project-files/README.md))
