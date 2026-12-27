@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-27)
 
 - **Draw from text**: paste your method in the bar at the bottom, and the assistant makes a first diagram of it. Its answer marks every number that isn't in your text. Then ask for changes, such as "Add a follow-up after six months". One **Undo** takes back what it drew. It comes with Plus and Pro.
 - **Save to a project**: the message with the code for your text uses the whole width of its window. It left a third of it empty.
