@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { startFeatures } from "@scholarkit/features";
 import { startLanguage, t } from "@scholarkit/i18n";
 import { ContextMenuHost, TooltipHost } from "@scholarkit/menu";
 import { guardStartUp } from "@scholarkit/updates/web/start-up";
@@ -15,9 +16,15 @@ const startUp = guardStartUp({ app: "Figure" });
 
 void start().catch(startUp.failed);
 
-/** The language comes first: the modules translate their text as they load. */
+/**
+ * The language and the features come first: the modules translate their text and look at the
+ * features as they load.
+ */
 async function start() {
-  await startLanguage({ loaders: catalogs, dev: import.meta.env.DEV });
+  await Promise.all([
+    startLanguage({ loaders: catalogs, dev: import.meta.env.DEV }),
+    startFeatures({ dev: import.meta.env.DEV }),
+  ]);
   const [{ App }, { startKeeping }, { NewVersionCard }, { watchNewVersion }] =
     await Promise.all([
       import("./App"),
