@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (unreleased)
+
+- **Dark mode**: main buttons have a thin border, as they have in light mode.
+
 ## 0.4.0 (2026-12-27)
 
 - **Draw from text**: paste your method in the bar at the bottom, and the assistant makes a first diagram of it. Its answer marks every number that isn't in your text. Then ask for changes, such as "Add a follow-up after six months". One **Undo** takes back what it drew. It comes with Plus and Pro.
