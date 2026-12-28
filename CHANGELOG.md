@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.3 (unreleased)
+
+- **App list**: the list behind Figure's icon at the top left shows the main apps and the smaller ones side by side, so it fits on your screen. **Dashboard** opens all your projects, and **Scholarkit home** and **Documentation** open our website.
+- **Assistant**: it keeps the groups of a study apart. Each group gets its own boxes for its measurements, dropouts and follow-up, and a box with who was left out has an arrow.
+- **Typing**: a label you're still typing is kept when you reload or close the page.
+- **Options panel**: when it opens beside a shape you just drew, the dots around that shape stay in view.
+- **Save to a project**: when a Cursive project has a diagram of the same name, yours is called “Diagram 2” in Figure too.
+- **Save to a project**: your work goes to the project you picked. The choice could jump back to another project while the window was open.
+
 ## 0.4.2 (2026-12-28)
 
 - **App list**: in dark mode, the Scholarkit icon in the list behind Figure's icon has a dark tile and lighter colors, so its shapes are easier to see.
