@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.2 (unreleased)
+## 0.4.2 (2026-12-28)
 
 - **App list**: in dark mode, the Scholarkit icon in the list behind Figure's icon has a dark tile and lighter colors, so its shapes are easier to see.
 
