@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.3 (unreleased)
+## 0.4.3 (2026-12-28)
 
 - **App list**: the list behind Figure's icon at the top left shows the main apps and the smaller ones side by side, so it fits on your screen. **Dashboard** opens all your projects, and **Scholarkit home** and **Documentation** open our website.
 - **Assistant**: it keeps the groups of a study apart. Each group gets its own boxes for its measurements, dropouts and follow-up, and a box with who was left out has an arrow.
