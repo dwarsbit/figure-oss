@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 (unreleased)
+
+- **Fixed**: menus have a thin border again, not a double one.
+
 ## 0.4.3 (2026-12-28)
 
 - **App list**: the list behind Figure's icon at the top left shows the main apps and the smaller ones side by side, so it fits on your screen. **Dashboard** opens all your projects, and **Scholarkit home** and **Documentation** open our website.
