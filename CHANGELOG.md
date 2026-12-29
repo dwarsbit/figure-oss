@@ -2,6 +2,7 @@
 
 ## 0.4.4 (unreleased)
 
+- **App list**: the list behind Figure's icon has our two new apps: Formula, for math, and Chart, for charts of your data.
 - **Fixed**: menus have a thin border again, not a double one.
 
 ## 0.4.3 (2026-12-28)
