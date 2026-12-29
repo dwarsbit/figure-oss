@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.4 (unreleased)
+## 0.4.4 (2026-12-29)
 
 - **App list**: the list behind Figure's icon has our two new apps: Formula, for math, and Chart, for charts of your data.
 - **Fixed**: menus have a thin border again, not a double one.
