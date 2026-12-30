@@ -5,7 +5,7 @@
 <h1 align="center">Figure</h1>
 
 <p align="center">
-  <strong>Draw it once, change it anytime</strong><br>
+  <strong>Draw, connect, refine</strong><br>
   Diagrams for your paper, slides and notes, in one file that stays a drawing.
 </p>
 
